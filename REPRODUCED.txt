@@ -1,0 +1,44 @@
+Replication record, 18 December 2026
+How soon do Treasury STRIPS return to whole bonds?  Version 1.0
+
+CPython 3.12.14, Windows x64, assertions enabled, standard library.
+A clean copy of code, data and results used an independent 18-file Treasury
+download cache to check the inputs. It rebuilt the results from the archived
+panel in a fresh directory. The file comparisons use SHA-256. No network
+connection is needed for the offline run.
+
+python -B -E -S code/reproduce.py --upstream CACHE
+
+3 data files reproduced byte for byte.
+1090 issues, 61728 monthly observations.
+242 pooled boundaries reconstructed and checked across all six regions.
+9 results files reproduced byte for byte.
+121502 dated problems, 336133 causal assignments, 673659 exact vector tests, 283356 simultaneous prefix checks.
+500 three-issue integer regions agree with direct sums.
+360 constructions attain the slope bound.
+4853 moving calendars agree with chain search and attain the bound.
+84624 coupon cases agree with within-month timing enumeration.
+13532 maturity cases agree with direct fraction minimization.
+
+SHA-256 of the tested files
+17541984407d37dec89003d7181e31a38f2e7974a4c462e24ea1bd533c410f91  code/analysis.py
+91f4b2af9bd2b5ae07eb2dfd4dcf5571958501db12a0d57127d6d517ba76697f  code/check.py
+26e24b4625d17b7599179de6d085d03108a24e3ea4924c9baeb66eb665de0455  code/frontier.py
+0fb9aec36a985062877e30ce4bfb50da9f8f5ff9df1dae52bcf73ced1a11ebb1  code/reproduce.py
+e1fa143ec7d887f20ca0d01f1e658a5bef2a308641676f3d587bcbafd901ee6e  code/source.py
+6d0209feb96127804f4323a5f1cb86e423eb6b3df8925ec618d9352e5d46882e  code/timing.py
+01c08015fbb90576dab8b8e2154c075548b8ab4030e60f44b00c074b28a60364  code/transport.py
+f42989afe0033390b05e4ecb08979b6fd6b321c944871792a6b749330b758325  data/boundary.csv
+a86389f4e58f630d87f9f214276a7f172d813bf21676da3cf40fcd89e4d69182  data/panel.csv
+531d7a18f7596b05d90a72c6ce03d64729fbb79400a5d019cbbf4f22afeddd54  data/sources.csv
+894b1692324711011bf0e7330fafb3321e2a8255da0e8ed9be8d92c59f1774b5  paper.pdf
+e678b80206428fcae7b9403cf85fae32e5762e334b04a974ad4a596571d038b8  paper.tex
+de503dd431bb09131cd3cc4ce14ec064b373e67744fd59f30b6496be292b490d  results/cohorts.csv
+6b2fe5bbdff437dcff38437bca9baa587f7cfc305c86f4342b5028ad7da31e77  results/coupons.csv
+77144f70df986cba4005c5e5a000695e8c4c4089c1a4bc62faf090ee5bc247ef  results/deletions.csv
+f22829579e963d4f09305ad8d2ec9c1e8da4341b3ff4d8a09577e17d1dd800f9  results/frontiers.csv
+ffb5250ca7a948d4b73a7e532cbc7fee9920cb3005a2b11d029c60ee2a02249d  results/frontiers.json
+681a95f1b397d52af56b2bf51422a2353f688150d9673b062e563fc34e296cc7  results/issues.csv
+2e9dad3c2efe832b8da61a58c4b118a25f84c9185ffed0cb197c672177e28a91  results/scenarios.csv
+bb9014fd09ca3330c9af4af736bb15b985aea4f22fcd71b0e60700b38ac2a771  results/stress.csv
+4b44c669d64b5e6829cca36aaa4478f3c08158100cb1b68681e633a97d9ef50d  results/windows.csv

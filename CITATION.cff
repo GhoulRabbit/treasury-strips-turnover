@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and the replication version used."
+title: "How soon do Treasury STRIPS return to whole bonds?"
+type: software
+authors:
+  - family-names: Nie
+    given-names: Zirun
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "1.0"
+date-released: "2026-12-18"
+repository-code: "https://github.com/GhoulRabbit/treasury-strips-turnover"
+url: "https://ghoulrabbit.github.io/treasury-strips-turnover/"
+preferred-citation:
+  type: report
+  title: "How soon do Treasury STRIPS return to whole bonds?"
+  authors:
+    - family-names: Nie
+      given-names: Zirun
+  institution:
+    name: "Qiuzhen College, Tsinghua University"
+  year: 2026
+  version: "1.0"
+  url: "https://github.com/GhoulRabbit/treasury-strips-turnover/tree/v1.0"

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How soon do Treasury STRIPS return to whole bonds? · Zirun Nie</title>
+<meta name="description" content="Sharp bounds on reconstitution age and continuous holdings of nominal U.S. Treasury STRIPS from monthly statements. Explore six feasible regions and reproduce the evidence.">
+<meta name="citation_title" content="How soon do Treasury STRIPS return to whole bonds?">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_author_institution" content="Qiuzhen College, Tsinghua University">
+<meta name="citation_publication_date" content="2026/12/18">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/treasury-strips-turnover/paper.pdf">
+<meta name="citation_language" content="en">
+<link rel="canonical" href="https://ghoulrabbit.github.io/treasury-strips-turnover/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"How soon do Treasury STRIPS return to whole bonds?","author":{"@type":"Person","name":"Zirun Nie","affiliation":{"@type":"CollegeOrUniversity","name":"Tsinghua University"}},"datePublished":"2026-12-18","url":"https://ghoulrabbit.github.io/treasury-strips-turnover/","encoding":{"@type":"MediaObject","contentUrl":"https://ghoulrabbit.github.io/treasury-strips-turnover/paper.pdf","encodingFormat":"application/pdf"},"keywords":["Treasury STRIPS","reconstitution","inventory age","gross flows","partial identification","directional optimal transport","美国国债","本息分离","持有期"]}
+</script>
+<style>
+:root{--ink:#132d31;--sub:#506369;--line:#ccd5cf;--tone:#046960;--soft:#d0ebe3;--contrast:#984629;--page:#f9faf6;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--page);margin:0;color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,footer{max-width:1080px;padding:0 clamp(18px,5vw,58px);margin:auto}
+header{padding:30px 0 37px}.folio{display:flex;gap:8px 28px;flex-wrap:wrap;justify-content:space-between;color:var(--sub);font-size:13px;border-bottom:1px solid var(--ink);padding-bottom:15px}
+.eyebrow,.folio strong{letter-spacing:.13em;text-transform:uppercase;font-size:12px;font-weight:720;color:var(--tone)}
+h1,h2,p{margin:0}h1,h2,.lede{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+h1{font-size:clamp(37px,6.5vw,70px);line-height:1.035;letter-spacing:-.036em;margin:34px 0 20px;max-width:840px;text-wrap:balance}
+h2{font-size:clamp(27px,3vw,36px);line-height:1.1;margin:8px 0 18px;letter-spacing:-.02em}
+.byline{color:var(--sub);font-size:15px}.lede{max-width:830px;font-size:clamp(20px,2.35vw,25px);margin-top:29px;line-height:1.41}
+nav{display:flex;align-items:center;gap:12px 23px;flex-wrap:wrap;font-size:15px;margin-top:25px}
+a{color:var(--tone);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:var(--contrast)}
+a.primary{color:white;background:var(--tone);padding:10px 17px;border-radius:4px;text-decoration:none;font-weight:620}
+a.primary:hover{background:var(--ink)}
+section{border-top:1px solid var(--line);padding:34px 0}
+.lead{max-width:740px;color:var(--sub)}
+#interactive{margin:25px 0 8px;display:grid;grid-template-columns:minmax(226px,30%) minmax(0,1fr);gap:clamp(23px,4vw,48px);align-items:start}
+fieldset{margin:0;border:0;padding:0;min-width:0}
+label,legend{display:block;font-size:14px;font-weight:650;padding:0;margin-bottom:7px}
+.selectors{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+select,button,input{font:inherit;color:var(--ink);font-size:15px;min-height:40px;background:white;border:1px solid #9baea8;border-radius:4px;padding:6px;cursor:pointer}
+input[type=number],select{width:100%}input[type=number]{padding-left:10px;cursor:text;font-size:17px}
+input[type=range]{width:100%;accent-color:var(--tone);margin:9px 0 0;min-height:30px;padding:0}
+:focus-visible{outline:3px solid #dc8b44;outline-offset:3px}
+.slider-label{margin-top:21px}
+.limits,.legend{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--sub);font-size:13px}
+.legend{justify-content:flex-start;gap:16px;flex-wrap:wrap}
+.legend span:before{display:inline-block;content:"";vertical-align:middle;margin-right:6px;width:18px;border-top:3px solid var(--tone)}
+.legend .mid:before{border-top:2px dashed var(--contrast)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button{border-color:var(--line);color:var(--tone);padding:6px 10px;min-height:36px;font-size:14px}
+button:hover{background:var(--soft)}button:disabled{cursor:default;color:var(--sub);background:#e8ece9}
+small,.hint,footer{font-size:14px;color:var(--sub)}.hint{margin-top:17px}#diagnostic{border-left:3px solid var(--tone);margin-top:16px;padding:0 0 0 13px;font-size:15px}
+#detail{padding:0 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+#share{font:normal clamp(31px,4vw,44px)/1.1 Georgia,"Times New Roman",serif;color:var(--tone);letter-spacing:-.04em}
+#interval{font-size:14px;color:var(--sub)}#plot{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y;cursor:crosshair}
+.axis{fill:var(--sub);font:14px system-ui,sans-serif}
+#rowDetail{font-size:14px;color:var(--sub);margin-top:11px}
+#takeaway{font-size:16px;padding:17px 20px;background:#ebf1ec;margin-top:21px}
+.copy{display:grid;grid-template-columns:1fr 1fr;gap:33px}
+.copy p+p,footer p+p{margin-top:13px}
+footer{padding-bottom:40px;overflow-wrap:anywhere}footer>div{border-top:1px solid var(--line);padding-top:25px}
+[lang=zh]{line-height:1.85}
+@media(max-width:760px){#interactive,.copy{grid-template-columns:1fr;gap:25px}.hint{margin-top:10px}.axis{font-size:18px}.selectors{gap:20px}#plot{margin-top:5px}header{padding-top:21px}.byline{font-size:14px}.actions button{flex:auto}#diagnostic{margin-top:12px}#share{font-size:34px}.lede{margin-top:22px}nav{gap:13px 18px}}
+@media print{body{background:white;color:black}nav,.actions,input[type=range],.limits{display:none}section{break-inside:avoid}a{color:black}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="folio"><strong>Fixed income · Research</strong><span>18 December 2026 &nbsp; / &nbsp; Preprint 1.0</span></div>
+<h1>How soon do Treasury STRIPS return to whole bonds?</h1>
+<p class="byline">Zirun Nie &nbsp; · &nbsp; Qiuzhen College, Tsinghua University</p>
+<p class="lede">The Treasury reports monthly conversions but leaves their age unobserved. Of the $3.840 trillion in principal reconstituted from January 2012 to November 2026, at least <strong>53.91%</strong> crossed fewer than 24 month-ends in stripped form.</p>
+<nav aria-label="Research materials"><a class="primary" href="paper.pdf">Read the paper ↗</a><a href="https://github.com/GhoulRabbit/treasury-strips-turnover/tree/v1.0">Code and data</a><a href="https://github.com/GhoulRabbit/treasury-strips-turnover/blob/v1.0/REPLICATION.md">Replication guide</a><a href="REPRODUCED.txt">Checks</a></nav>
+</header>
+<section aria-labelledby="prompt">
+<p class="eyebrow">Balanced portfolios</p>
+<h2 id="prompt">How much par could have turned over quickly?</h2>
+<p class="lead">Choose the first January and a threshold. Reserve part of the previous December’s stripped balance through November 2026. The shaded interval gives every feasible short share for issues outstanding throughout that window.</p>
+<noscript>Interactive controls require JavaScript. Figure 1 and Table 2 in the paper give the results.</noscript>
+<div id="interactive">
+<div>
+<fieldset class="selectors">
+<div><label for="year">First year</label><select id="year"><option>2012</option><option selected>2020</option><option>2024</option></select></div>
+<div><label for="h">Month-ends</label><select id="h"><option selected>12</option><option>24</option></select></div>
+</fieldset>
+<label class="slider-label" for="dollars">Persistent principal (USD)</label>
+<input id="dollars" type="number" inputmode="numeric" min="0" max="158530885500" step="100" value="150000000000">
+<input id="range" type="range" min="0" max="1585308855" value="1500000000" step="1" aria-label="Persistent amount in lots of $100">
+<div class="limits"><span id="minimum">$0</span><span id="maximum">$158.53bn</span></div>
+<div class="actions"><button id="first" type="button">First majority</button><button id="back" type="button">−$100</button><button id="reset" type="button">Reset</button></div>
+<p id="diagnostic" aria-live="polite"></p>
+<p class="hint" id="flow">71 issues · $1,170.109 billion in conversions.</p>
+</div>
+<div>
+<div id="detail"><output id="share" for="range dollars year h">52.53% – 95.69%</output><span id="interval">Fewer than 12 month-ends</span></div>
+<div class="legend"><span>Feasible shares</span><span class="mid">50% of par</span></div>
+<svg viewBox="0 0 580 313" id="plot" role="img" aria-labelledby="desc">
+<title id="desc">Range of feasible shares by persistent amount</title>
+<g id="grid"></g>
+<path id="area" fill="#d0ebe3"></path>
+<path id="lo" stroke="#046960" fill="none" stroke-width="2.5"></path>
+<path id="hi" stroke="#046960" fill="none" stroke-width="2.5"></path>
+<line x1="54" y1="137" x2="555" y2="137" stroke="#984629" stroke-width="1.6" stroke-dasharray="5 5"></line>
+<line id="stick" stroke="#132d31" stroke-width="2.2"></line>
+<circle id="lower" r="5.5" fill="#132d31" stroke="white" stroke-width="1.5"></circle>
+<circle id="upper" r="5.5" fill="#132d31" stroke="white" stroke-width="1.5"></circle>
+<text x="305" y="306" class="axis" text-anchor="middle">Persistent principal ($ billion)</text>
+</svg>
+<p id="rowDetail"></p>
+</div>
+</div>
+<p id="takeaway">In the 2020 cohort, reserving $150 billion forces a majority below twelve month-ends. Treating all issues as interchangeable would allow the short share to fall to 43.52%.</p>
+</section>
+<section class="copy">
+<div><p class="eyebrow">Reading the results</p><h2>A spell in stripped form</h2>
+<p>A spell starts when a note or bond is split into principal and interest claims. It ends when the principal returns to a whole security. Trading a strip between accounts can leave the spell intact.</p>
+<p>The bounds concern principal, weighted by par. A dollar can contribute several completed spells. The histories attaining the two ends can differ, as can histories for different thresholds.</p></div>
+<div lang="zh"><p class="eyebrow">美国国债拆分后多久又拼回整券</p><h2>一笔本金可以反复拆分</h2>
+<p>有一只国债，2024 年 4 月底和 5 月底的拆分余额都为零。5 月却有 28.4 亿美元本金拼回整券。两份月末余额之间发生的整轮周转，单看余额就会漏掉。</p>
+<p>把到期当月缺失的重组记录按最不利的情形补齐，跨过少于 24 个月末的本金仍占至少 53.45%。即使再去掉任意八只债券，这个比例依旧过半。这个结论针对全样本。上图展示三组持续存续的债券，可逐笔调整保留的本金。</p>
+</div>
+</section>
+</main>
+<footer><div>
+<p>Source: U.S. Treasury, <a href="https://fiscaldata.treasury.gov/datasets/monthly-statement-public-debt/">Monthly Statement of the Public Debt, Table 5</a>. <a href="results/windows.csv">Full panel results</a> · <a href="results/frontiers.csv">Portfolio boundaries</a> · <a href="results/coupons.csv">Coupon calendars</a></p>
+<p>Zirun Nie proposed the public-data finance program. Astra, an OpenAI Codex assistant, selected the question, developed the proofs, assembled the panel, implemented and tested the computations, and drafted the paper.</p>
+<p>Nie, Zirun (2026). <i>How soon do Treasury STRIPS return to whole bonds?</i> Preprint, version 1.0. <a href="https://github.com/GhoulRabbit/treasury-strips-turnover/tree/v1.0">Permanent version</a> · <a href="CITATION.cff">Citation metadata</a></p>
+</div></footer>
+<script type="application/json" id="data">[{"year":2012,"h":12,"n":26,"opening":1421084819,"end":239822674,"total":8376030154,"majority":null,"points":[[0,2477322424,7760264217],[4338373,2481660797,7764602590],[36279427,2545542905,7796543644],[58148740,2611150844,7818412957],[71535519,2664697960,7831799736],[78766851,2693623288,7831799736],[91322439,2756401228,7831799736],[107699924,2854666138,7831799736],[125954755,2982449955,7831799736],[138811692,3085305451,7831799736],[147684142,3165157501,7831799736],[160034294,3288659021,7831799736],[166658210,3361522097,7831799736],[170881246,3412198529,7831799736],[173948809,3452076848,7831799736],[175519740,3474069882,7831799736],[175939350,3480364032,7831799736],[176174573,3484127600,7831799736]]},{"year":2012,"h":24,"n":26,"opening":1421084819,"end":239822674,"total":8376030154,"majority":0,"points":[[0,4242741718,8231565188],[4315970,4251373658,8235881158],[29703273,4327535567,8261268461],[42210685,4377565215,8273775873],[48169850,4401401875,8273775873],[77098114,4546043195,8273775873],[126154647,4840382393,8273775873],[167002664,5126318512,8273775873],[175878294,5197323552,8273775873],[176174573,5199990063,8273775873]]},{"year":2020,"h":12,"n":71,"opening":3140124447,"end":1951694522,"total":11701092404,"majority":1455011108,"points":[[0,1567928563,10076789163],[173284478,1567928563,10250073641],[363310767,1757954852,10440099930],[653262286,2337857890,10730051449],[873505554,2998587694,10950294717],[1078372320,3818054758,11155161483],[1119628109,4024333703,11196417272],[1305713602,4954761168,11196417272],[1474123574,5965221000,11196417272],[1581288923,6715378443,11196417272],[1585308855,6747537899,11196417272]]},{"year":2020,"h":24,"n":71,"opening":3140124447,"end":1951694522,"total":11701092404,"majority":694544872,"points":[[0,4348188641,11229189589],[6748291,4348188641,11235937880],[110727576,4452167926,11339917165],[439800972,5110314718,11668990561],[463801185,5158315144,11668990561],[1275855737,7594478800,11668990561],[1582396692,8820642620,11668990561],[1585308855,8835203435,11668990561]]},{"year":2024,"h":12,"n":189,"opening":4612909390,"end":4392968916,"total":9127137389,"majority":3027181608,"points":[[146955138,1063163987,7066481666],[1042486331,1063163987,7962012859],[1873804551,1894482207,8793331079],[2140155546,2427184197,9059682074],[2664849234,3476571573,9059682074],[3573498279,6202518708,9059682074],[3646744022,6495501680,9059682074],[3647493392,6499248530,9059682074]]},{"year":2024,"h":24,"n":189,"opening":4612909390,"end":4392968916,"total":9127137389,"majority":1861626454,"points":[[146955138,3178961329,8763154580],[477019088,3178961329,9093218530],[496348607,3198290848,9112548049],[2409939702,5111881943,9112548049],[3645349437,7582701413,9112548049],[3647493392,7589133278,9112548049]]}]</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const data = JSON.parse($('data').textContent);
+const fmt = n => n.toLocaleString('en-US');
+const cash = lots => '$'+fmt(lots*100);
+const billion = (lots, digits=2) => (lots/1e7).toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+const put = (id, s) => {$(id).textContent=s};
+const attrs = (el,o) => {for (const [key,value] of Object.entries(o)) el.setAttribute(key,value)};
+let market, hold, a, b;
+function evaluate(m){
+ const pts=market.points, j=pts.findIndex(q=>q[0]>=m);
+ if(j<0||m<pts[0][0]) throw new RangeError('Position outside the portfolio');
+ if(!j) return pts[0].slice(1);
+ const u=pts[j-1],v=pts[j];
+ return [1,2].map(k=>u[k]+((v[k]-u[k])/(v[0]-u[0]))*(m-u[0]));
+}
+function x(m){return 54+501*(m-a)/(b-a)}
+function y(q){return 254-234*q/market.total}
+function draw(){
+ const pts=market.points;
+ const poly=k=>pts.map(p=>x(p[0]).toFixed(4)+','+y(p[k]).toFixed(4));
+ const low=poly(1),high=poly(2);
+ attrs($('area'),{d:'M'+low.join(' L')+' L'+high.slice().reverse().join(' L')+' Z'});
+ attrs($('lo'),{d:'M'+low.join(' L')});
+ attrs($('hi'),{d:'M'+high.join(' L')});
+ $('grid').replaceChildren();
+ const add=(kind,a,value)=>{
+  const el=document.createElementNS('http://www.w3.org/2000/svg',kind);
+  attrs(el,a);
+  if(value!==undefined)el.textContent=value;
+  $('grid').appendChild(el);
+ };
+ for(let i=0;i<=4;i++){
+  const yy=254-58.5*i, xx=54+501*i/4;
+  add('line',{x1:54,y1:yy,x2:555,y2:yy,stroke:'#acbdb6','stroke-width':i===0?1.25:.7});
+  add('text',{x:45,y:yy+5,'text-anchor':'end','class':'axis'},i*25+'%');
+  add('text',{x:xx,y:277,'text-anchor':i===4?'end':i===0?'start':'middle','class':'axis'},billion(a+(b-a)*i/4,1));
+ }
+}
+function show(request){
+ const m=hold=Math.max(a,Math.min(b,Math.round(request)));
+ $('range').value=m;
+ $('dollars').value=m*100;
+ $('range').setAttribute('aria-valuetext',cash(m));
+ $('back').disabled=m===a;
+ const [l,h]=evaluate(m);
+ const pct=q=>(q/market.total*100).toFixed(2)+'%';
+ const diff=l-market.total/2;
+ const desc=diff===0?'Exactly half can be short.':diff>0?'The minimum exceeds half by '+cash(diff)+'.':'The minimum is '+cash(-diff)+' below half.';
+ put('share',pct(l)+' – '+pct(h));
+ put('interval','Fewer than '+market.h+' month-ends');
+ put('rowDetail','Short par ranges from '+cash(l)+' to '+cash(h)+'.');
+ put('diagnostic',desc);
+ put('desc',market.year+' portfolio at '+cash(m)+'. Short share from '+pct(l)+' to '+pct(h)+'. '+desc);
+ const xx=x(m);
+ attrs($('stick'),{x1:xx,y1:y(l),x2:xx,y2:y(h)});
+ attrs($('lower'),{cx:xx,cy:y(l)});
+ attrs($('upper'),{cx:xx,cy:y(h)});
+ let info=market.majority===null?'No feasible position forces a strict majority.':market.majority===a?'A strict majority is forced even at the lowest feasible position.':'The first position forcing a strict majority is '+cash(market.majority)+'.';
+ if(market.year===2020&&market.h===12&&m===1500000000)info+=' If principal were interchangeable across issues, the minimum here would fall from 52.53% to 43.52%.';
+ if(m<b)info+=' The next $100 of persistence raises the minimum by '+cash(evaluate(m+1)[0]-l)+'.';
+ put('takeaway',info);
+}
+function choose(when){
+ market=data.find(d=>d.year===+$('year').value&&d.h===+$('h').value);
+ a=market.points[0][0];b=market.points[market.points.length-1][0];
+ $('range').min=a;$('range').max=b;
+ $('dollars').min=a*100;$('dollars').max=b*100;
+ $('first').disabled=market.majority===null;
+ put('minimum',a?'$'+billion(a)+'bn':'$0');
+ put('maximum','$'+billion(b)+'bn');
+ put('flow',market.n+' issues · $'+billion(market.total,3)+' billion in conversions.');
+ draw();show(when===undefined?(market.majority??b):when);
+}
+$('range').oninput=()=>show(+$('range').value);
+$('dollars').onchange=()=>{const s=$('dollars').value;show(s===''||!Number.isFinite(+s)?hold:+s/100)};
+$('dollars').onkeydown=e=>{if(e.key==='Enter')$('dollars').onchange()};
+$('year').onchange=()=>choose();
+$('h').onchange=()=>choose(hold);
+$('first').onclick=()=>{if(market.majority!==null)show(market.majority)};
+$('back').onclick=()=>show(hold-1);
+$('plot').onclick=e=>{
+ const rect=$('plot').getBoundingClientRect();
+ const z=((e.clientX-rect.left)*580/rect.width-54)/501;
+ show(a+(b-a)*z);
+};
+$('reset').onclick=()=>{$('year').value='2020';$('h').value='12';choose(1500000000)};
+$('reset').onclick();
+</script>
+</body>
+</html>

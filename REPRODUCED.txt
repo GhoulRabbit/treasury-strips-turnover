@@ -1,3 +1,9 @@
+Current typesetting, 20 pages
+paper.pdf SHA-256  0c41eb91a2588230d7713de7d32a922ce228b85df5cac2c9a6160605f93c0713
+paper.tex SHA-256  dd52d88c8b2137b46f183272d854a132fdcf4d44629622b084384ac43b5f7e95
+
+Original replication record for commit 9580881acad219ad8a9de738487a2394d6f815ed
+
 Replication record, 18 December 2026
 How soon do Treasury STRIPS return to whole bonds?  Version 1.0
 

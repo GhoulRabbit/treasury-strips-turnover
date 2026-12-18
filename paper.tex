@@ -1,14 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage{microtype,needspace,booktabs,tikz}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
 \renewcommand{\topfraction}{.92}
 \renewcommand{\bottomfraction}{.82}
 \renewcommand{\floatpagefraction}{.84}
@@ -18,9 +15,6 @@
 \setlength{\floatsep}{15bp}
 \setlength{\intextsep}{15bp}
 \setlength{\textfloatsep}{17bp}
-\widowpenalty=10000
-\clubpenalty=5000
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \makeatletter
 \newcommand{\tabinput}[1]{\@@input #1 }
 \makeatother
@@ -32,14 +26,19 @@
 \newcommand{\core}{\mathcal C}
 \newcommand{\rep}{\href{https://github.com/GhoulRabbit/treasury-strips-turnover/tree/v1.0}{replication archive}}
 \hypersetup{pdftitle={How soon do Treasury STRIPS return to whole bonds?},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries How soon do Treasury STRIPS\\return to whole bonds?\par}
-\vspace{5pt}{\large Zirun Nie\par}
-Qiuzhen College, Tsinghua University\par
-18 December 2026 \quad Version 1.0
+{\fontsize{19bp}{23bp}\selectfont\bfseries How soon do Treasury STRIPS return to whole bonds?\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 18 December 2026
 \end{center}
-
 \noindent\textbf{Abstract.}
 The U.S. Treasury reports how much principal is held in stripped form and how much returns to whole securities each month. The age of the returning principal is missing. Of the \$3.840 trillion reconstituted across nominal issues from January 2012 to November 2026 in the monthly files, at least 53.91\% crossed fewer than 24 month-ends in stripped form. Even under an adverse completion of the missing maturity months, the share is at least 53.45\% and remains above half after any eight issues are removed. We derive the joint set of feasible short spells and continuously stripped principal. With a larger persistent position, the maximum short volume rises at most dollar for dollar, whereas the minimum can rise several dollars at a time. We give a sharp amplification factor for each calendar of cutoffs. Two linear scans at a given position give bounds attained simultaneously at all reporting dates. Among 71 issues outstanding throughout 2020--26, a continuous position of \$150 billion forces 52.53\% of reconstitutions to cross fewer than twelve month-ends. Erasing issue identities lowers the guarantee to 43.52\%. A second application bounds the number of coupon dates crossed even when transaction dates within each month are missing.
 

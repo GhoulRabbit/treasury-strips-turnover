@@ -21,7 +21,7 @@ Given entry and exit totals subject to causal order, the paper fixes the amount 
 
 The closest scalar comparison is the discrete ordered-coupling problem of [Côté and Wang (2026)](https://arxiv.org/abs/2607.14414). The paper develops the joint region with terminal persistence, dated volumes, the sharp calendar effect and aggregation over separate issues. The empirical analysis builds on the gross-flow measurement in [Fleming and Shachar (2026)](https://libertystreeteconomics.newyorkfed.org/2026/08/stripping-strips-trading-activity/).
 
-## 美国国债拆分后多久又拼回整券
+## 美国国债拆分至重新组合的时间
 
 每个月末只看得到多少本金还处于拆分状态，另有当月重新拼回整券的总量。哪些本金刚拆开、哪些早就拆开了？逐只国债追踪可行的拆分与重组记录，可以算出各个期限内必须拼回去的本金，以及它和长期保留的拆分本金之间的关系。网页可调节保留金额，查看 2012、2020 和 2024 年起三个组合的结果。
 
@@ -31,7 +31,7 @@ Run `python -B code/reproduce.py` with Python 3.10 or later and its standard lib
 
 [Manuscript source](paper.tex) · [Monthly panel](data/panel.csv) · [Portfolio boundaries](results/frontiers.csv) · [Maturity exercise](results/stress.csv) · [Omission order](results/deletions.csv) · [Coupon results](results/coupons.csv) · [Certificate checker](code/transport.py)
 
-Zirun Nie proposed a program of reproducible finance research using public data. Astra, an OpenAI Codex assistant, chose the question, developed the arguments, compiled the data, wrote and ran the computational checks, and drafted the manuscript.
+I proposed a program of reproducible finance research using public data. Astra, an AI assistant from OpenAI, chose the question, developed the arguments, compiled the data, wrote and ran the computational checks, and drafted the manuscript.
 
 ## Citation
 

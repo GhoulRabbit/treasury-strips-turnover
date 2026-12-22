@@ -50,7 +50,7 @@ All amount columns count lots unless explicitly described as ratios. Dates endin
 | [scenarios.csv](results/scenarios.csv) | Selected positions, including neighboring lots at interior majority crossings. Merged columns erase issue identity deliberately. |
 | [coupons.csv](results/coupons.csv) | Table 3. For each tenor and j, sum each numeric amount across issues. Divide low and high by flow. Pre_jth counts exits strictly before the month of the issue's jth coupon. The last column in Table 3 is (low − pre_jth)/(flow − pre_jth) using those sums. |
 
-## What the checks establish
+## Scope of the checks
 
 [frontier.py](code/frontier.py) implements both cumulative recurrences, the chain algorithm, integral disaggregation and an earliest-deadline reconstruction. [analysis.py](code/analysis.py) checks the amounts and objective values of the constructed allocations. For each supported price, [transport.py](code/transport.py) sees only supplies, demands, the proposed matching, cutoffs and the objective. It constructs potentials and verifies every available transport arc by integer arithmetic. The aggregate allocation is reconstructed on both sides at each knot and at additional positions. Endpoints can use different histories.
 

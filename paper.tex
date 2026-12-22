@@ -42,7 +42,7 @@
 \noindent\textbf{Abstract.}
 The U.S. Treasury reports how much principal is held in stripped form and how much returns to whole securities each month. The age of the returning principal is missing. Of the \$3.840 trillion reconstituted across nominal issues from January 2012 to November 2026 in the monthly files, at least 53.91\% crossed fewer than 24 month-ends in stripped form. Even under an adverse completion of the missing maturity months, the share is at least 53.45\% and remains above half after any eight issues are removed. We derive the joint set of feasible short spells and continuously stripped principal. With a larger persistent position, the maximum short volume rises at most dollar for dollar, whereas the minimum can rise several dollars at a time. We give a sharp amplification factor for each calendar of cutoffs. Two linear scans at a given position give bounds attained simultaneously at all reporting dates. Among 71 issues outstanding throughout 2020--26, a continuous position of \$150 billion forces 52.53\% of reconstitutions to cross fewer than twelve month-ends. Erasing issue identities lowers the guarantee to 43.52\%. A second application bounds the number of coupon dates crossed even when transaction dates within each month are missing.
 
-\section{An empty account with high turnover}\label{sec:opening}
+\section{Turnover and duration of stripped Treasury positions}\label{sec:opening}
 
 At the end of April 2024, none of the principal of the 4.75\% Treasury bond due in November 2043 was stripped. The same was true at the end of May. Yet the May statement reports \$2.840 billion reconstituted during the month \cite{april,may}. Every dollar of that flow had to enter stripped form in May and leave it in May. A comparison of the two stocks misses the entire flow.
 
@@ -58,7 +58,7 @@ The additional observable of interest is the amount of an opening position that 
 
 Section~\ref{sec:region} gives the identification argument. Sections~\ref{sec:edge} and \ref{sec:slope} give the algorithms and the amplification bound. Sections~\ref{sec:data}--\ref{sec:coupon} apply them to monthly stocks, persistent inventory and coupon dates. The \rep{} contains the panel, an interactive frontier and checks using independent transportation certificates.
 
-\section{Which histories fit the statements?}\label{sec:region}
+\section{Histories consistent with monthly statements}\label{sec:region}
 
 \subsection{Stocks, flows and the persistent position}
 
@@ -88,7 +88,7 @@ The feasible values of $m$ are precisely the integers between
 Every original lot lost after $K$ consumes one exit, and every surviving original lot is present at each subsequent close. These facts give the two bounds. For any $D\le m\le M$, set aside $m$ of the lots present at $K$. The remaining stock stays nonnegative after each month's flows. Draw exits first from the unreserved original lots, including new entries in the available supply each month. There are at least $B_K-m$ exits. All unreserved original lots leave.
 \end{proof}
 
-\subsection{A test for every proposed month}
+\subsection{Monthly feasibility test}
 
 The next statement answers a more detailed question than the one about $Q$. An analyst might specify short volume by month, for example to examine whether most short conversions can be placed in a particular sequence of auction months.
 
@@ -117,7 +117,7 @@ Because the cutoffs are nondecreasing, each sum in the tests ranges over a conse
 
 One can construct a matching without splitting a large account into lots. Sweep the origins in order. Among groups whose left endpoints have passed, serve the earliest right endpoint first. An exchange proves the rule. If today's supply serves a later deadline while an available earlier deadline is served in the future, interchange those amounts. The later deadline accepts the future supply because its interval already contains today. A heap of active groups suffices, and each transfer exhausts either a supply or a group.
 
-\section{Two histories bound all reporting dates}\label{sec:edge}
+\section{Extremal histories across reporting dates}\label{sec:edge}
 
 Fix the persistent amount. An additional unit of persistence occupies one slot at every close from $K$ onward. If the same slot would have supported several successive long spells, losing it can force several short exits. In the opposite direction, one more old unit in the final stock frees only one young unit to be used earlier. We now make both statements precise.
 
@@ -147,7 +147,7 @@ One history attains the left bounds at all dates. A second history attains the r
 All counts and the two dated vectors require $O(T)$ arithmetic operations at fixed $m$.
 \end{theorem}
 
-\subsection{Keeping the most exits long}
+\subsection{Maximization of long-duration exits}
 
 \begin{proof}[Proof of the lower bound and its attainment]
 Mark some scored exits as requiring a long spell. Leave the others unrestricted within their dates. Reserve $m$ terminal lots with origins at most $K$ and allow all origins for the other terminal lots. For now the persistent amount may exceed $m$. Every demand interval starts at zero, so the only tests are the prefix tests. For cumulative marks $p_i$, with $p_j=0$ for $j\le K$, they are
@@ -163,7 +163,7 @@ By induction every such $p_i$ is at most $P_i$. To see that $P$ itself passes th
 If $m'>m$ old lots remain, then $B_K-m'$ old lots have exited after $K$. There are $V-B_K+m'\ge m'-m$ such exits with younger origins. Exchange the origins of $m'-m$ of these exits with surplus old survivors. The older origins are available in time and preserve every long mark. Persistence is now exact. No unmarked scored exit can be long, since marking it would exceed the prefix maximum at its own date. This proves simultaneous attainment.
 \end{proof}
 
-\subsection{Protecting the younger part of the closing stock}
+\subsection{Age composition of the closing stock}
 
 \begin{proof}[Proof of the upper bound and its attainment]
 Mark short exits instead and split the final holdings exactly as in Theorem~\ref{thm:hall}. Unmarked exits accept any origin by their exit date. The prefix tests reduce to $m\le M$. First ignore the younger terminal group's contribution to intervals starting after zero. The remaining tests on cumulative marks $f_i$ are the increment bounds and
@@ -201,7 +201,7 @@ With $w_{T+1}=0$, the weighted sum of dated short counts is $\sum_{i>K}(w_i-w_{i
 
 The simultaneous statement concerns cumulative volumes. Two different months can compete for the same old supply, as in the opening example. Their separate minimum short counts can therefore add up to less than the minimum over the pair.
 
-\section{How often can one lot matter?}\label{sec:slope}
+\section{Sensitivity to individual lots}\label{sec:slope}
 
 Consider 83 months of conversions, from January 2020 to November 2026. A tempting calculation divides 83 by 12 to estimate how many annual spells the same lot of capacity could support. It overlooks where the constraints on capacity occur. One spell can end just after a thin close, and a second can start just before the next thin close. The correct worst-case marginal effect for this window is 13.
 
@@ -253,7 +253,7 @@ For a short example take $H=2$, $K=1$ and four scored dates. The three intervals
 \]
 Without a reservation, one long exit fits at each of 2, 4 and 5. Reserve the single lot that spans the thin closes and all twelve scored exits must be short. The largest increase is three even though the window spans only two full horizons.
 
-\subsection{Combining principal claims without interchanging them}
+\subsection{Aggregation of distinct principal claims}
 
 Let $s$ index issues with the same reference and terminal closes. Write $m=\sum_s m_s$ and use a subscript $*$ for portfolio quantities. Set $D_*=\sum_s D_s$, $M_*=\sum_s M_s$. For each issue form its list of successive lower increments from $D_s$ to $M_s$. Merge all lists into one increasing list $d_1,\ldots,d_{M_*-D_*}$, breaking ties in each issue's original order.
 
@@ -273,9 +273,9 @@ For one allocation the sum of integral intervals is an integral interval. Any tw
 
 The lists are conceptual. On an integer segment $[a,b]$, compare $L(b)-L(a)$ with $(b-a)(L(a+1)-L(a))$. Equality certifies a constant increment throughout by convexity. Otherwise bisect and repeat. At each depth only segments containing a change of increment need splitting, and there are at most $\kappa$ changes. With cached endpoint values this uses $O(1+\kappa\log(2+M-D))$ scans per issue and stores runs by their lengths. The portfolio calculation merges run lengths by slope.
 
-\section{What the monthly statements identify}\label{sec:data}
+\section{Identification from monthly statements}\label{sec:data}
 
-\subsection{Building a ledger in units of par}
+\subsection{Account construction in units of par}
 
 We use Table 5 of the Monthly Statement of the Public Debt \cite{mspd} from January 2009 through November 2026. The record for each original security lists the amount outstanding, the portions held whole and stripped, and the amount reconstituted during the month. We follow the original issue across reopenings and use the principal component as a cross-check. We retain nominal notes and bonds only. Pooling the two bonds due in November 2043, for example, would let the zero-balance account in the introduction draw on \$3.375 billion stripped in the other issue at the April close.
 
@@ -285,7 +285,7 @@ One lot is \$100 of par \cite{rule}. We multiply the Treasury's values in thousa
 
 For threshold $H$, the ledger starts at the close $H$ months before the first scored month. We keep the opening stock, use all subsequent flows and put zeros only before an issue first appears. Each series starting after January 2009 begins within a month of the term implied by its maturity and standard original tenor. We check that first-month entries fit outstanding par and that all subsequent implied entries are nonnegative and fit the previous whole balance. Thus an existing whole balance can fund the month's stripping even before crediting that month's reconstitutions. Our feasible set describes the monthly principal accounts. It leaves trading counterparties, intraday settlement constraints and the ownership of the interest claims unrestricted.
 
-\subsection{What is lost by looking at one exit month at a time?}
+\subsection{Loss of information in separate monthly exit bounds}
 
 Consider an issue with no restriction on $m$. In month $t$ alone the smallest and largest short amounts are
 \begin{equation}\label{eq:local}
@@ -328,7 +328,7 @@ At $H=24$, enforcing consistency adds \$966.978 billion to the required short vo
 
 This crossing is sensitive at the margin. Removing the single issue with the largest contribution to $2L-V$ eliminates the guarantee at 22. At both 23 and 24 a majority survives removal of any one issue. At 24, the minimum is 53.61\% among bonds and 77.12\% among notes. Closing the entire sample in December 2025 gives 54.74\%. Restricting scored exits to July 2024 through June 2025 gives just 31.84\%. A short scoring window can draw heavily on inventory accumulated before it began. The long-window conclusion places no majority restriction on each year.
 
-\subsection{The missing month at maturity}\label{sec:mat}
+\subsection{Unreported balances at maturity}\label{sec:mat}
 
 A security that matures disappears before the month-end statement. Across the 739 maturities in the scoring window, the last recorded stripped balances sum to \$104.108 billion. Treating every dollar as a possible additional long conversion ignores the ages required by the earlier exits.
 
@@ -354,7 +354,7 @@ At 24 month-ends, at most \$33,363,741,900 of extra long principal can be added 
 
 There is a joint check on the two concerns about coverage. Suppose we allow the adverse completion and also discard whole issues. For issue $s$ the contribution to a strict majority is $2L_s-V_s-\lambda_s$. Rank these contributions from largest to smallest. Subtracting the first $r$ minimizes the remaining margin among all deletions of $r$ issues. At 24 the minimum stays positive after eight deletions and turns negative at nine. With just recorded exits the corresponding break occurs at eleven. At 23 it occurs at four with the adverse completion and five without it. Thus the extra month from 23 to 24 more than doubles the number of issues one can remove adversarially while retaining the majority.
 
-\section{A price of persistence in units of turnover}\label{sec:evidence}
+\section{Turnover cost of persistence}\label{sec:evidence}
 
 The lower share in Table~\ref{tab:full} allows the least persistent allocation for every issue. Consider instead a claim about a fixed portfolio. Could \$150 billion of principal have stayed continuously stripped since the end of 2019 if most of the conversions since then spent at least twelve month-ends in stripped form?
 
@@ -465,7 +465,7 @@ The last two rows of Table~\ref{tab:joint} have a feature easy to miss in a grap
 
 Changes across the rows also reflect entry to and exit from the balanced cohort. In particular, no 20-year bond issued since the resumption of that program in 2020 \cite{resume} could have belonged to the December 2019 portfolio. The next section follows those issues from their first appearance.
 
-\section{How many coupon dates went by?}\label{sec:coupon}
+\section{Coupon dates during holding periods}\label{sec:coupon}
 
 Six month-ends and one coupon date answer different questions. A principal strip created in early May and reconstituted in late May can cross the May 15 coupon date without appearing at a single close. Another spell can run from late May to early November without crossing any coupon date. The month of a conversion is observed, but its order relative to a coupon in that month is missing.
 
@@ -515,14 +515,14 @@ Some exits are mechanically short. Let $E_r$ be volume before the month of the i
 
 For the 20-year issues, even after their second coupon month begins, at least 58.31\% of returning par crosses fewer than two coupon dates. For the 30-year issues the corresponding guarantee is only 2.28\%. The latter issues dominate the dollars in this experiment. Their wide interval is important. The gap between lower bounds describes how much turnover the records force. It leaves open the ordering of actual short shares across tenors.
 
-\section{What a balance can tell us}
+\section{Information in outstanding balances}
 
 Gross flow in the May 2024 example determines age because the preceding close is empty. With positive balances the same logic survives in a weaker form. Each earlier close limits the stock of long spells that can be assigned to later exits. A persistent position commits part of that capacity at every close. Several of those commitments can bind in sequence.
 
 There are two distinct empirical conclusions. For recorded conversions over nearly fifteen years, a majority before the twenty-fourth month-end follows from the ledger alone. For conversions since the end of 2019 in the fixed portfolio, a majority before the twelfth month-end depends on how much inventory is required to persist. Observing aggregate inventories and gross conversions leaves that persistent amount unidentified. Data on linked conversion histories would narrow the interval. Account identifiers would be needed for the further question of how long a particular investor kept the position.
 
 \appendix
-\section{Checking a numerical endpoint}\label{sec:audit}
+\section{Verification of a numerical endpoint}\label{sec:audit}
 
 A proposed matching gives one side of an optimality claim. For the other side we use prices on dates. The test works even if the proposed plan was computed by an entirely different method.
 
@@ -544,7 +544,7 @@ The \rep{} includes the integer panel, the query for each annual file, a digest 
 
 \Needspace{9\baselineskip}
 \section*{Acknowledgment}
-Zirun Nie proposed a program of financial research with reproducible evidence from public records. Astra, an OpenAI Codex assistant, selected the STRIPS question, developed the proofs and examples, assembled the Treasury panel, wrote and ran the analysis and verification programs, and drafted the manuscript. The contrast between an empty closing account and large gross conversions motivated the use of an entire history of balances.
+I proposed a program of financial research with reproducible evidence from public records. Astra, an AI assistant from OpenAI, selected the STRIPS question, developed the proofs and examples, assembled the Treasury panel, wrote and ran the analysis and verification programs, and drafted the manuscript. The contrast between an empty closing account and large gross conversions motivated the use of an entire history of balances.
 
 \begin{thebibliography}{99}
 \raggedright
